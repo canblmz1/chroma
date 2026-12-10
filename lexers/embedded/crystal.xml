@@ -639,11 +639,11 @@
         <token type="LiteralStringBacktick"/>
         <push state="simple-backtick"/>
       </rule>
-      <rule pattern="%\{">
+      <rule pattern="%Q?\{">
         <token type="LiteralStringOther"/>
         <push state="cb-intp-string"/>
       </rule>
-      <rule pattern="%[wi]\{">
+      <rule pattern="%[qwi]\{">
         <token type="LiteralStringOther"/>
         <push state="cb-string"/>
       </rule>
@@ -651,11 +651,11 @@
         <token type="LiteralStringRegex"/>
         <push state="cb-regex"/>
       </rule>
-      <rule pattern="%\[">
+      <rule pattern="%Q?\[">
         <token type="LiteralStringOther"/>
         <push state="sb-intp-string"/>
       </rule>
-      <rule pattern="%[wi]\[">
+      <rule pattern="%[qwi]\[">
         <token type="LiteralStringOther"/>
         <push state="sb-string"/>
       </rule>
@@ -663,11 +663,11 @@
         <token type="LiteralStringRegex"/>
         <push state="sb-regex"/>
       </rule>
-      <rule pattern="%\(">
+      <rule pattern="%Q?\(">
         <token type="LiteralStringOther"/>
         <push state="pa-intp-string"/>
       </rule>
-      <rule pattern="%[wi]\(">
+      <rule pattern="%[qwi]\(">
         <token type="LiteralStringOther"/>
         <push state="pa-string"/>
       </rule>
@@ -675,17 +675,29 @@
         <token type="LiteralStringRegex"/>
         <push state="pa-regex"/>
       </rule>
-      <rule pattern="%&lt;">
+      <rule pattern="%Q?&lt;">
         <token type="LiteralStringOther"/>
         <push state="ab-intp-string"/>
       </rule>
-      <rule pattern="%[wi]&lt;">
+      <rule pattern="%[qwi]&lt;">
         <token type="LiteralStringOther"/>
         <push state="ab-string"/>
       </rule>
       <rule pattern="%r&lt;">
         <token type="LiteralStringRegex"/>
         <push state="ab-regex"/>
+      </rule>
+      <rule pattern="%Q?\|">
+        <token type="LiteralStringOther"/>
+        <push state="pi-intp-string"/>
+      </rule>
+      <rule pattern="%[qwi]\|">
+        <token type="LiteralStringOther"/>
+        <push state="pi-string"/>
+      </rule>
+      <rule pattern="%r\|">
+        <token type="LiteralStringRegex"/>
+        <push state="pi-regex"/>
       </rule>
       <rule pattern="(%r([\W_]))((?:\\\2|(?!\2).)*)(\2[imsx]*)">
         <token type="LiteralString"/>
@@ -758,6 +770,57 @@
       <rule pattern="&#34;">
         <token type="LiteralStringSymbol"/>
         <pop depth="1"/>
+      </rule>
+    </state>
+    <state name="pi-intp-string">
+      <rule pattern="\\[\|]">
+        <token type="LiteralStringOther"/>
+      </rule>
+      <rule pattern="\|">
+        <token type="LiteralStringOther"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="string-intp-escaped"/>
+      </rule>
+      <rule pattern="[\\#\|]">
+        <token type="LiteralStringOther"/>
+      </rule>
+      <rule pattern="[^\\#\|]+">
+        <token type="LiteralStringOther"/>
+      </rule>
+    </state>
+    <state name="pi-string">
+      <rule pattern="\\[\\\|]">
+        <token type="LiteralStringOther"/>
+      </rule>
+      <rule pattern="\|">
+        <token type="LiteralStringOther"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[\\#\|]">
+        <token type="LiteralStringOther"/>
+      </rule>
+      <rule pattern="[^\\#\|]+">
+        <token type="LiteralStringOther"/>
+      </rule>
+    </state>
+    <state name="pi-regex">
+      <rule pattern="\\[\\\|]">
+        <token type="LiteralStringRegex"/>
+      </rule>
+      <rule pattern="\|[imsx]*">
+        <token type="LiteralStringRegex"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="string-intp"/>
+      </rule>
+      <rule pattern="[\\#\|]">
+        <token type="LiteralStringRegex"/>
+      </rule>
+      <rule pattern="[^\\#\|]+">
+        <token type="LiteralStringRegex"/>
       </rule>
     </state>
   </rules>

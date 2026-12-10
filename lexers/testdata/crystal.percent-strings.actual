@@ -1,0 +1,8 @@
+%(hello ("world"))
+%|hello "world"|
+%Q(hello #{name})
+%q(hello #{name})
+%q|a \| b|
+%w|one two|
+%r|a+b|i
+x = a | b
